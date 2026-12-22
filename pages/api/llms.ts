@@ -28,7 +28,7 @@ function loadPublishedPosts(): LlmsPost[] {
   return fs
     .readdirSync(dir)
     .filter((fileName) => fileName.endsWith(".md"))
-    .map((fileName) => {
+    .map((fileName): LlmsPost | null => {
       const slug = fileName.replace(/\.md$/, "");
       const file = fs.readFileSync(path.join(dir, fileName), "utf-8");
       const { data: frontmatter } = matter(file);
