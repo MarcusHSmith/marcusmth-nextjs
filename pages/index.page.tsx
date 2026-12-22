@@ -33,6 +33,8 @@ export async function getStaticProps() {
       posts,
       publishedPostsCount,
       frontmatter: {
+        title:
+          "Marcus Smith | Software Engineering, AI, Startups, and YouTube",
         description:
           "Software engineering insights, YouTube content, and startup journey from Marcus Smith - Engineering Manager, Founder of Series A Solana startup, and Software Engineer",
       },
@@ -44,13 +46,18 @@ export default function Home({ posts, publishedPostsCount }) {
   return (
     <HomeLayout>
       <>
-        <h1 className="text-4xl font-bold mb-8">
+        <h1 className="text-4xl font-bold mb-4">
           Software Engineering and Interests from Across the Web{" "}
           <span className="text-lg text-gray-600 font-normal">
             ({publishedPostsCount}{" "}
             {publishedPostsCount === 1 ? "post" : "posts"})
           </span>
         </h1>
+        <p className="text-lg text-gray-700 mb-8 max-w-3xl">
+          I&apos;m Marcus Smith, a software engineer and engineering manager.
+          This site collects my writing on software engineering, AI, startups,
+          YouTube, travel, and the tools I use to build and ship products.
+        </p>
         <PostList posts={posts} category="blog" />
         {/* <Reports /> */}
       </>

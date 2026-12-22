@@ -90,8 +90,9 @@ function MyApp({ Component, pageProps }) {
         />
       )}
 
-      {/* Add website structured data for homepage */}
-      {!title && <StructuredData type="website" />}
+      {/* Add website structured data for non-article pages, including the
+          homepage now that it has a real title but no post tags. */}
+      {!tags && <StructuredData type="website" />}
 
       <Layout>
         <Component {...pageProps} />

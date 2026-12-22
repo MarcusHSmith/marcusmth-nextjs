@@ -5,6 +5,13 @@ import matter from "gray-matter";
 import path from "path";
 import { READING_BASE_SLUG } from "../../utils/constants";
 
+function dateOnly(value: unknown): string | undefined {
+  if (!value) return undefined;
+  if (value instanceof Date) return value.toISOString().split("T")[0];
+  const text = String(value).trim();
+  return text ? text.split("T")[0] : undefined;
+}
+
 async function generateSiteMap() {
   const today = new Date().toISOString().split("T")[0];
   const posts = await loadPosts();
@@ -44,21 +51,13 @@ async function generateSiteMap() {
           return null;
         }
 
-        // Transform reading series slugs to reading/{series}
-        let urlSlug = slug;
-        let lastmod;
-
-        if (isReading) {
-          urlSlug = `${READING_BASE_SLUG}/${slug}`;
-          lastmod = frontmatter.lastUpdated
-            ? frontmatter.lastUpdated.split("T")[0]
-            : today;
-        } else {
-          urlSlug = slug;
-          lastmod = frontmatter.lastUpdated
-            ? frontmatter.lastUpdated.split("T")[0]
-            : today;
-        }
+        const urlSlug = isReading ? `${READING_BASE_SLUG}/${slug}` : slug;
+        // Prefer the edit date, then publish date. Only fall back to today
+        // when frontmatter has neither, so unchanged posts do not look fresh.
+        const lastmod =
+          dateOnly(frontmatter.lastUpdated) ??
+          dateOnly(frontmatter.date) ??
+          today;
 
         return { slug: urlSlug, lastmod };
       } catch (error) {
